@@ -1,7 +1,11 @@
 class Solution:
     def integerBreak(self, n: int) -> int:
-        dp = [0] * (n + 1)
-        for num in range(2, n + 1):
-            for i in range(1, num):
-                dp[num] = max(dp[num], i * (num - i), i * dp[num - i])
-        return dp[n]
+        if n <= 3:
+            return n-1
+        # 3 se divide krne pe remainder 0, 1, 2 aayenge to jab 1 aaye to usko 1 mat chhoro usko 4 bna lo taaki multiplication max ho jaye
+        res = 1
+        while n > 4:
+            res *= 3
+            n -= 3
+        
+        return res * n
