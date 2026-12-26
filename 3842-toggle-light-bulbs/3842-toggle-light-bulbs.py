@@ -7,4 +7,4 @@ class Solution:
             else:
                 seen.add(num)
         
-        return sorted(list(seen))
+        return sorted(seen)
